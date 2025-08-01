@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+    Name:<input type="text" name="studentname"/><br><br>
+    Password:<input type="password" name="password"/><br><br>
+    Email:<input type="email" name="email"/><br><br>
+    Age:<input type="number" name="age" min="1" max="100"/><br><br>
+    Gender:<input type="radio" name="gender" value="male">Male
+           <input type="radio" name="gender" value="female">Female<br><br>
+    Hobbies:<br><br><input type="checkbox" name="hobbies" value="reading">Reading<br><br>
+            <input type="checkbox" name="hobbies" value="music">Music<br><br>
+            <input type="checkbox" name="hobbies" value="sports">Sports<br><br>
+            <input type="checkbox" name="hobbies" value="dancing">Dancing<br><br>
+            <input type="checkbox" name="hobbies" value="games">Games<br><br>
+    Branch: <select name="branch">
+        <option value="cse">CSE</option>
+        <option value="ece">ECE</option>
+        <option value="mech">MECH</option>
+        <option value="bba">BBA</option>
+        <option value="eee">EEE</option>
+    </select><br><br>
+    Year:<select name="year">
+        <option value="1st year">1st YEAR</option> 
+        <option value="2nd year">2nd YEAR</option>
+        <option value="3rd year">3rd YEAR</option>
+        <option value="4th year">4th YEAR</option>
+    </select><br><br>
+    Address:<br>
+    <textarea name="address" rows="4" cols="40"></textarea><br><br>
+    Upload Resume:<input type="file" name="resume"><br><br>
+    DOB:<input type="date" name="dob"><br><br>
+    Preferred time:<input type="time" name="time"><br><br>
+    colour:<input type="color" name="colour"><br><br>
+    Satisfaction level(0-10):<input type="range" name="satisfaction" min="1" max="10"><br><br>
+    Select city:<input type="search" name="city"><br><br>
+    <input type="submit" value="submit">
+    <input type="reset" value="reset">
+    <button type="button" onclick="alert('This is a button!')">Click me</button>
+    </form>
+</body>
+</html>

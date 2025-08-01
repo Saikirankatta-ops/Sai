@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sweet Treats Bakery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      overflow-x: hidden;
+    }
+
+    header {
+  text-align: center;
+  background: #f8c8dc;
+  padding: 3.5rem 1rem 1.5rem;
+    }
+
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #ff69b4;
+      color: white;
+      padding: 1rem 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .carousel-container {
+      padding-top: 120px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      overflow: hidden;
+      width: 80%;
+      max-width: 900px;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 300px;
+      transform: scale(0.7);
+      opacity: 0.5;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .slide.active {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .carousel-dots {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: #333;
+    }
+
+    .menu-section {
+      padding: 2rem;
+      background: #fff;
+    }
+
+    .menu-section h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .menu-items {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .menu-item {
+      background: #fefefe;
+      border-radius: 10px;
+      padding: 1rem;
+      width: 130px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #f8c8dc;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .slide {
+        min-width: 250px;
+      }
+
+      .menu-items {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sweet Treats Bakery</h1>
+    <p>Delicious baked goods made fresh every day</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Slideshow Carousel -->
+  <div class="carousel-container">
+    <div class="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="slide"><img src="https://www.bing.com/ck/a?!&&p=752c2424b43c910a3f3a153c89b93b5d3105cb002a9f2bcdf36a686f5c4fbe86JmltdHM9MTc1MzMxNTIwMA&ptn=3&ver=2&hsh=4&fclid=09d03652-4494-6c3f-23ea-22e945eb6da7&u=a1L2ltYWdlcy9zZWFyY2g_cT1jYWtlcytpbWFnZSZpZD1CREFCRUYxN0YyNThGNDE2MkU5OTBGNjE4NDJGOTQzM0JGMkExMTRDJkZPUk09SUFDRklS&ntb=1" alt="Cake"></div>
+        <div class="slide"><img src="https://static.vecteezy.com/system/resources/thumbnails/023/163/481/small_2x/delicious-chocolate-cake-with-cream-and-icing-sugar-on-a-white-plate-eclairs-with-chocolate-cream-and-cherry-generative-ai-photo.jpg" alt="Cupcake"></div>
+        <div class="slide"><img src="https://tse4.mm.bing.net/th/id/OIP.hilpcWZS_zWCpyWu9buqkQHaFm?pid=ImgDet&w=474&h=358&rs=1&o=7&rm=3" alt="Bread"></div>
+        <div class="slide"><img src="https://tse3.mm.bing.net/th/id/OIP.ZZsn6lD6PCjocBzx1tuu1QHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pizza"></div>
+        <div class="slide"><img src="https://tse1.mm.bing.net/th/id/OIP.Wdt1VLlrdeAez9DkGgFVsAHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Burger"></div>
+        <div class="slide"><img src=""</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots">
+    <!-- Dots will be added dynamically -->
+  </div>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="menu">
+    <h2>What's New</h2>
+    <div class="menu-items">
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?pastry" alt="Pastry">
+        <p>Pastry</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?bread" alt="Bread">
+        <p>Bread</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?cake" alt="Cake">
+        <p>Cake</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?pizza" alt="Pizza">
+        <p>Pizza</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?burger" alt="Burger">
+        <p>Burger</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/100x100/?patties" alt="Patties">
+        <p>Patties</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sweet Treats Bakery. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const track = document.getElementById('carouselTrack');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('carouselDots');
+
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      const slideWidth = slides[0].clientWidth + 16;
+      track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentIndex);
+      });
+
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (idx === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = idx;
+        updateCarousel();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+ 
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel();
+    }, 4000);
+
+
+    updateCarousel();
+  </script>
+
+</body>
+</html>

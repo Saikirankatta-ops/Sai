@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Name :<input type="text" name="studentname"/><br><br>
+    Email:<input type="email" name="email"/><br><br>
+    Age  :<input type="number" name="age" min="1" max="100"/><br><br>
+    Phone:<input type="tel" name="phone" pattern="[0-9]{10}"/><br><br>
+    Event:<br>
+    <input type="checkbox" name="event" value="workshop">Workshop<br>
+    <input type="checkbox" name="event" value="seminar">Seminar<br>
+    <input type="checkbox" name="event" value="competition">Competition<br>
+    <input type="checkbox" name="event" value="webinar">Webinar<br><br>
+    <label for="date">Event Date:</label>
+    <input type="date" id="date" name="eventdate"><br><br>
+
+    <label>Select Time Slot:</label><br>
+    <input type="radio" name="timeslot" value="9am-11am" id="slot1">
+    <label for="slot1">9:00 AM - 11:00 AM (Room 101)</label><br>
+    <input type="radio" name="timeslot" value="11am-1pm" id="slot2">
+    <label for="slot2">11:00 AM - 1:00 PM (Room 102)</label><br>
+    <input type="radio" name="timeslot" value="2pm-4pm" id="slot3">
+    <label for="slot3">2:00 PM - 4:00 PM (Room 103)</label><br><br>
+
+    <button type="button" onclick="showTimetable()">Register & Show Timetable</button>
+    <div id="timetable"></div>
+    
+</body>
+</html>

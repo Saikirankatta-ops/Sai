@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eclipse Style Hero</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      background: url('https://img.freepik.com/premium-photo/business-people-watching-panel-speakers-business-conference_662214-335945.jpg') no-repeat center center/cover;
+      height: 100vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 50px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: 40px;
+      color: #ffa500;
+    }
+
+    .hero-content p {
+      margin: 20px 0;
+      font-size: 18px;
+      color: #ddd;
+    }
+
+    .hero-content button {
+      padding: 10px 20px;
+      background-color: white;
+      color: black;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .overlap-section {
+      background-color: #ffa500;
+      padding: 40px;
+      margin-top: -100px;
+      z-index: 10;
+      position: relative;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .overlap-section h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .overlap-section p {
+      color: black;
+      margin-bottom: 20px;
+    }
+
+    .overlap-section button {
+      padding: 10px 20px;
+      background-color: black;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>The Community for Open Collaboration and Innovation</h1>
+      <p>The Eclipse Foundation provides a global environment for open source collaboration and innovation.</p>
+      <button>Join Us</button>
+    </div>
+  </section>
+
+  <section class="overlap-section">
+    <h2>Put your brand at the heart of open source. Sponsor OCX.</h2>
+    <p>Showcase your organisation, demonstrate your commitment to the open source community, and drive forward the future of open source collaboration at OCX 2026.</p>
+    <button>Become a sponsor</button>
+  </section>
+
+</body>
+</html>

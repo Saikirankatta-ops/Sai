@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+</head>
+<body bgcolor="teal">
+
+  <h2><u>*Student Registration Form*</u></h2>
+
+  <form>
+  <fieldset>
+    Full Name:<br>
+    <input type="text" name="fullname"><br><br>
+
+    Roll Number:<br>
+    <input type="text" name="roll"><br><br>
+
+    Email ID:<br>
+    <input type="email" name="email"><br><br>
+
+    Gender:<br>
+    <input type="radio" name="gender" value="male"> Male<br>
+    <input type="radio" name="gender" value="female"> Female<br>
+  </fieldset>
+
+  <fieldset>
+    <legend>Branch:<br></legend>
+    <select name="branch">
+      <option value="">--Select Branch--</option>
+      <option value="cse">Computer Science</option>
+      <option value="ece">Electronics</option>
+      <option value="eee">Electrical</option>
+      <option value="mech">Mechanical</option>
+      <option value="civil">Civil</option>
+    </select><br><br>
+  </fieldset>
+    Year of Study:<br>
+    <select name="year">
+      <option value="">--Select Year--</option>
+      <option value="1">1st Year</option>
+      <option value="2">2nd Year</option>
+      <option value="3">3rd Year</option>
+      <option value="4">4th Year</option>
+    </select><br><br>
+
+    Hobbies:<br>
+    <input type="checkbox" name="hobby" value="reading"> Reading<br>
+    <input type="checkbox" name="hobby" value="sports"> Sports<br>
+    <input type="checkbox" name="hobby" value="music"> Music<br>
+    <input type="checkbox" name="hobby" value="travel"> Travel<br><br>
+
+    Address:<br>
+    <textarea name="address" rows="4" cols="40"></textarea><br><br>
+
+    Phone Number:<br>
+    <input type="tel" name="phone"><br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+
+  </form>
+
+</body>
+</html>
