@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Games Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .hidden { display: none; }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-gap: 5px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 Welcome to Game Hub</h1>
+    <div id="menu">
+        <button onclick="startTicTacToe()">Play Tic Tac Toe</button>
+        <button onclick="startNumberGuess()">Play Number Guess</button>
+    </div>
+
+    <!-- Tic Tac Toe -->
+    <div id="ticTacToe" class="hidden">
+        <h2>Tic Tac Toe (You vs Computer)</h2>
+        <div class="board" id="board"></div>
+        <p id="status"></p>
+        <button onclick="restartTicTacToe()">Restart</button>
+        <button onclick="goToMenu()">Back to Menu</button>
+    </div>
+
+    <!-- Number Guess -->
+    <div id="numberGuess" class="hidden">
+        <h2>Number Guess Game</h2>
+        <p>Guess a number between 1 and 100</p>
+        <input type="number" id="guessInput">
+        <button onclick="checkGuess()">Guess</button>
+        <p id="guessStatus"></p>
+        <button onclick="restartNumberGuess()">Restart</button>
+        <button onclick="goToMenu()">Back to Menu</button>
+    </div>
+
+<script>
+    // Menu functions
+    function goToMenu() {
+        document.getElementById("menu").classList.remove("hidden");
+        document.getElementById("ticTacToe").classList.add("hidden");
+        document.getElementById("numberGuess").classList.add("hidden");
+    }
+
+    // ---------------- Tic Tac Toe ----------------
+    let board, currentPlayer, gameActive;
+    function startTicTacToe() {
+        document.getElementById("menu").classList.add("hidden");
+        document.getElementById("ticTacToe").classList.remove("hidden");
+        restartTicTacToe();
+    }
+
+    function restartTicTacToe() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameActive = true;
+        document.getElementById("status").innerText = "Your Turn";
+        const boardElement = document.getElementById("board");
+        boardElement.innerHTML = "";
+        board.forEach((_, index) => {
+            const cell = document.createElement("div");
+            cell.classList.add("cell");
+            cell.addEventListener("click", () => handleCellClick(index));
+            boardElement.appendChild(cell);
+        });
+    }
+
+    function handleCellClick(index) {
+        if (!gameActive || board[index] !== "") return;
+        board[index] = currentPlayer;
+        renderBoard();
+        if (checkWin(currentPlayer)) {
+            document.getElementById("status").innerText = "You Win!";
+            gameActive = false;
+            return;
+        }
+        if (board.every(cell => cell !== "")) {
+            document.getElementById("status").innerText = "It's a Draw!";
+            gameActive = false;
+            return;
+        }
+        // Computer's turn
+        currentPlayer = "O";
+        setTimeout(computerMove, 500);
+    }
+
+    function computerMove() {
+        let emptyCells = board.map((cell, i) => cell === "" ? i : null).filter(i => i !== null);
+        let move = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+        board[move] = "O";
+        renderBoard();
+        if (checkWin("O")) {
+            document.getElementById("status").innerText = "Computer Wins!";
+            gameActive = false;
+            return;
+        }
+        if (board.every(cell => cell !== "")) {
+            document.getElementById("status").innerText = "It's a Draw!";
+            gameActive = false;
+            return;
+        }
+        currentPlayer = "X";
+        document.getElementById("status").innerText = "Your Turn";
+    }
+
+    function renderBoard() {
+        const boardElement = document.getElementById("board");
+        Array.from(boardElement.children).forEach((cell, index) => {
+            cell.innerText = board[index];
+        });
+    }
+
+    function checkWin(player) {
+        const winConditions = [
+            [0,1,2],[3,4,5],[6,7,8],
+            [0,3,6],[1,4,7],[2,5,8],
+            [0,4,8],[2,4,6]
+        ];
+        return winConditions.some(condition => condition.every(index => board[index] === player));
+    }
+
+    // ---------------- Number Guess ----------------
+    let secretNumber, attempts;
+    function startNumberGuess() {
+        document.getElementById("menu").classList.add("hidden");
+        document.getElementById("numberGuess").classList.remove("hidden");
+        restartNumberGuess();
+    }
+
+    function restartNumberGuess() {
+        secretNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        document.getElementById("guessStatus").innerText = "";
+        document.getElementById("guessInput").value = "";
+    }
+
+    function checkGuess() {
+        let guess = parseInt(document.getElementById("guessInput").value);
+        attempts++;
+        if (guess === secretNumber) {
+            document.getElementById("guessStatus").innerText = `🎉 Correct! You guessed it in ${attempts} tries.`;
+        } else if (guess > secretNumber) {
+            document.getElementById("guessStatus").innerText = "Too high! Try again.";
+        } else {
+            document.getElementById("guessStatus").innerText = "Too low! Try again.";
+        }
+    }
+</script>
+
+</body>
+</html>
